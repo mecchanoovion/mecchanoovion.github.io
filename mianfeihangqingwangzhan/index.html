@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费行情网站在线观看_实时行情直播_在线看盘免费工具</title>
+<meta name="description" content="免费行情网站在线观看，汇集实时行情直播、在线看盘工具、行情数据解读与走势点评，免费体验多市场行情。">
+<meta name="keywords" content="免费行情网站,在线观看,实时行情,在线看盘,行情直播,免费行情工具">
+<meta name="author" content="免费行情网站">
+<meta property="og:title" content="免费行情网站在线观看_实时行情直播_在线看盘免费工具">
+<meta property="og:description" content="免费行情网站在线观看，实时行情直播与在线看盘工具一站体验，行情数据解读与走势点评同步更新。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#1f5fa8;
+  --brand-dark:#154273;
+  --brand-light:#e8f1fb;
+  --accent:#e07a2f;
+  --accent-soft:#fdf1e6;
+  --ink:#1b2430;
+  --ink-soft:#4a5766;
+  --line:#d7e0ea;
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(20,45,80,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1160px,92vw);margin:0 auto}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;border:1px solid transparent;
+  font-weight:600;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-size:.95rem;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,95,168,.28)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-light);text-decoration:none}
+.btn:focus-visible,.nav-link:focus-visible,button:focus-visible,input:focus-visible{
+  outline:3px solid #ffb066;outline-offset:2px;
+}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.18rem;font-weight:800;color:var(--brand-dark);letter-spacing:.5px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#3f8fd6);
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:38px;font-size:1.1rem;color:var(--brand-dark);cursor:pointer
+}
+.nav-list{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav-link{
+  display:block;padding:.45rem .75rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.94rem;font-weight:500;transition:background .18s,color .18s
+}
+.nav-link:hover,.nav-link.active{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,#12395f 0%,#1f5fa8 55%,#3a86cf 100%);
+  color:#fff;padding:3.4rem 0 3.8rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:52vw;height:52vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.35;margin:0 0 1rem;font-weight:800}
+.hero h1 span{color:#ffc78a}
+.hero p{color:#dbe8f7;margin:0 0 1.6rem;font-size:1rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.9rem 1rem}
+.stat b{display:block;font-size:1.3rem;font-weight:800}
+.stat span{font-size:.82rem;color:#cfe0f3}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;
+  padding:1.2rem;display:grid;gap:.7rem
+}
+.quote-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border-radius:11px;padding:.65rem .9rem;font-size:.92rem}
+.quote-row strong{font-size:1.02rem}
+.up{color:#8de6a8;font-weight:700}
+.down{color:#ffb4b4;font-weight:700}
+
+/* section base */
+section{padding:3.4rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);
+  background:var(--accent-soft);padding:.25rem .8rem;border-radius:999px;margin-bottom:.7rem
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .6rem;line-height:1.4}
+.section-head p{color:var(--ink-soft);margin:0}
+
+/* feature cards */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,45,80,.13);border-color:#bcd3ea}
+.card h3{font-size:1.12rem;margin:.2rem 0 .5rem}
+.card p{color:var(--ink-soft);font-size:.95rem;margin:0}
+.card-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:1.25rem;margin-bottom:.9rem
+}
+.card-media{border-radius:12px;overflow:hidden;margin-bottom:1rem;aspect-ratio:16/10;background:var(--brand-light)}
+.card-media img{width:100%;height:100%;object-fit:cover}
+
+/* live filter */
+.tool-bar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem
+}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.35rem .95rem;font-size:.86rem;cursor:pointer;transition:all .18s
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;flex:1;min-width:240px;max-width:340px}
+.search-box input{
+  width:100%;padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;font-family:inherit;color:var(--ink);background:#fff
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,95,168,.13)}
+.search-hint{font-size:.85rem;color:var(--ink-soft);margin:.2rem 0 1rem}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.room-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s
+}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,45,80,.13)}
+.room-card .card-media{margin:0;border-radius:0;position:relative}
+.room-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(21,66,115,.88);color:#fff;
+  font-size:.75rem;padding:.2rem .7rem;border-radius:999px;font-weight:600
+}
+.room-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.room-body h3{font-size:1.05rem;margin:0}
+.room-body p{color:var(--ink-soft);font-size:.9rem;margin:0}
+.room-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.room-meta small{color:#8b97a5;font-size:.8rem}
+.actions{display:flex;gap:.45rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .7rem;font-size:.8rem;
+  color:var(--ink-soft);cursor:pointer;transition:all .18s;display:inline-flex;gap:.3rem;align-items:center
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.icon-btn.liked{background:#fdecec;border-color:#f0b5b5;color:#c0392b}
+.icon-btn.saved{background:var(--accent-soft);border-color:#f0c9a4;color:#b8611f}
+
+/* timeline */
+.timeline{display:grid;gap:1rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;
+  padding:1.05rem 1.2rem;transition:box-shadow .2s,border-color .2s
+}
+.news-item:hover{box-shadow:0 10px 22px rgba(20,45,80,.1);border-left-color:var(--accent)}
+.news-item h3{font-size:1.02rem;margin:0 0 .35rem}
+.news-item p{color:var(--ink-soft);font-size:.92rem;margin:0}
+.news-item time{font-size:.8rem;color:#8b97a5}
+
+/* faq */
+.faq{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;font-size:.98rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .mark{color:var(--brand);font-size:1.2rem;transition:transform .2s}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.15rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),#2a6fb4);color:#fff;border-radius:20px;
+  padding:2.6rem 2rem;text-align:center;display:grid;gap:1rem;justify-items:center
+}
+.cta h2{color:#fff;margin:0}
+.cta p{color:#d8e6f6;margin:0;max-width:640px}
+.cta-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.cta .btn-ghost:hover{background:#fff;color:var(--brand-dark)}
+
+/* footer */
+footer{background:#102a44;color:#b9cde2;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer p{font-size:.88rem;margin:0 0 .6rem;line-height:1.8}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.88rem}
+footer a{color:#b9cde2}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* floating */
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:none;place-items:center;
+  box-shadow:0 8px 20px rgba(31,95,168,.35);z-index:60
+}
+.back-top.show{display:grid}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#102a44;color:#fff;
+  padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;box-shadow:0 8px 22px rgba(0,0,0,.25)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero{padding:2.6rem 0 3rem}
+  .grid-3,.room-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-toggle{display:block}
+  .nav-list{
+    display:none;position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;padding:.6rem 5vw 1rem;border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(20,45,80,.12)
+  }
+  .nav-list.open{display:flex}
+  .nav-open .header-inner{position:relative}
+}
+@media (max-width:768px){
+  body{font-size:.96rem}
+  section{padding:2.6rem 0}
+  .grid-3,.grid-2,.room-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:.7rem}
+  .stat{display:flex;align-items:baseline;justify-content:space-between}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .tool-bar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+  .cta{padding:2rem 1.2rem}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="免费行情网站 首页">
+      <span class="logo-mark" aria-hidden="true">行</span>
+      免费行情网站
+    </a>
+    <div class="nav-wrap">
+      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navList">☰</button>
+      <ul class="nav-list" id="navList">
+        <li><a class="nav-link" href="#hot">行情直播</a></li>
+        <li><a class="nav-link" href="#tools">看盘工具</a></li>
+        <li><a class="nav-link" href="#rank">热门房间</a></li>
+        <li><a class="nav-link" href="#news">行情解读</a></li>
+        <li><a class="nav-link" href="#faq">常见问题</a></li>
+        <li><a class="nav-link" href="#join">免费开通</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>免费行情网站在线观看，<span>实时行情直播随时看</span></h1>
+        <p>打开网页即可在线观看多市场行情直播，配合免费在线看盘工具与数据解读，让每次观察都有依据。无需安装客户端，浏览器即开即看，适合上班族、学生和初入市场的朋友日常参考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rank">立即观看行情直播</a>
+          <a class="btn btn-ghost" href="#tools">了解免费看盘工具</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>28个</b><span>在线行情直播间</span></div>
+          <div class="stat"><b>7×24</b><span>行情资讯持续更新</span></div>
+          <div class="stat"><b>0元</b><span>基础观看功能免费</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="实时行情速览示例">
+        <div class="quote-row"><span>综合指数示例</span><strong>3,842.16</strong><span class="up">▲ 1.28%</span></div>
+        <div class="quote-row"><span>主板蓝筹示例</span><strong>1,265.40</strong><span class="up">▲ 0.72%</span></div>
+        <div class="quote-row"><span>成长板块示例</span><strong>2,108.93</strong><span class="down">▼ 0.46%</span></div>
+        <div class="quote-row"><span>大宗商品示例</span><strong>782.55</strong><span class="up">▲ 0.35%</span></div>
+        <p style="margin:.4rem 0 0;font-size:.8rem;color:#cfe0f3">页面内数值为演示性质的行情示例，用于说明观看界面的呈现方式，不构成任何投资建议。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="hot">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">实时行情直播</span>
+        <h2>免费行情网站在线观看的三类内容</h2>
+        <p>很多人搜索“免费行情网站在线观看”，真正想找的是能持续看盘、听讲解、查数据的地方。我们把内容拆成三个层次，方便按自己的时间与需求进入。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">▶</div>
+          <h3>实时行情直播室</h3>
+          <p>主播与嘉宾轮班讲解当日盘面变化，实时同步指数、板块与资金流向。观众可以在直播间提问，弹幕区会整理高频问题并由主播现场回应，观看门槛低，适合刚接触行情的用户。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📈</div>
+          <h3>在线看盘工具</h3>
+          <p>提供分时、K线、多周期切换与自选列表，支持在浏览器内直接调整指标参数。工具与直播间联动，点开对应品种即可查看同一时段走势，减少来回切换页面的时间成本。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📰</div>
+          <h3>行情解读与复盘</h3>
+          <p>收盘后发布当日复盘要点，梳理涨跌结构、成交量变化与热点轮动。每篇内容附有时间轴，方便回看当天直播的关键片段，把即时观看转化为可沉淀的记录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">在线看盘</span>
+        <h2>在线观看行情，为什么更推荐网页端</h2>
+        <p>免费行情网站的在线观看体验，很大程度取决于加载速度与操作路径。我们把常用功能前置，让第一次访问的用户也能在几步内找到想看的画面。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=70" alt="电脑屏幕上显示的行情走势图与在线看盘界面" loading="lazy">
+          </div>
+          <h3>浏览器即开，无需安装</h3>
+          <p>在线观看行情不必等待客户端下载与更新。手机、平板、笔记本打开链接即可进入直播画面，网络波动时页面会自动降低画质以保持流畅，弱网环境下也能稳定看完一段讲解。</p>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=70" alt="数据仪表盘与行情分析图表，展示免费行情网站的看盘数据" loading="lazy">
+          </div>
+          <h3>画面与数据同屏对照</h3>
+          <p>直播画面旁固定展示对应品种的实时数据，讲解到某个位置时，右侧图表同步高亮，观众不必自行寻找时间点。数据刷新频率与直播节奏保持一致，减少理解偏差。</p>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=900&q=70" alt="用户在平板上观看实时行情直播并记录笔记" loading="lazy">
+          </div>
+          <h3>回看与片段定位</h3>
+          <p>错过直播时段不用整场重听。每场直播结束后会生成时间轴目录，按“开盘阶段”“午间观察”“尾盘异动”等节点标注，点击即可跳转到对应片段，复盘效率更高。</p>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1554260570-9140fd3b7614?auto=format&fit=crop&w=900&q=70" alt="多屏看盘场景，展示免费行情网站在线观看的多窗口布局" loading="lazy">
+          </div>
+          <h3>自选与提醒设置</h3>
+          <p>登录后可维护自选列表，为关注的品种设置价格提醒与直播开播提醒。提醒以页面提示与浏览器通知两种方式呈现，避免错过重要的观看时段，同时不干扰正常浏览。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rank">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">热门直播间</span>
+        <h2>正在在线观看的行情直播推荐</h2>
+        <p>按题材筛选你想看的方向，或用搜索框输入关键词快速定位。点赞与收藏会在当前页面即时反馈，方便你标记常看的房间。</p>
+      </div>
+
+      <div class="tool-bar">
+        <div class="tags" id="tagBar" role="group" aria-label="按题材筛选直播间">
+          <button class="tag active" data-tag="全部">全部</button>
+          <button class="tag" data-tag="指数">指数</button>
+          <button class="tag" data-tag="板块">板块</button>
+          <button class="tag" data-tag="商品">商品</button>
+          <button class="tag" data-tag="入门">入门</button>
+        </div>
+        <div class="search-box">
+          <label for="searchInput" class="visually-hidden" style="position:absolute;left:-9999px">搜索直播间</label>
+          <input type="search" id="searchInput" placeholder="搜索直播间名称或题材…" autocomplete="off">
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" aria-live="polite">共展示 6 个直播间，可按题材筛选或直接搜索。</p>
+
+      <div class="room-grid" id="roomGrid">
+        <article class="room-card" data-tag="指数" data-name="早盘指数速览">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="早盘指数速览直播间画面，展示分时指数走势" loading="lazy">
+            <span class="room-badge">直播中</span>
+          </div>
+          <div class="room-body">
+            <h3>早盘指数速览</h3>
+            <p>开盘前三十分梳理隔夜消息与集合竞价情况，点评开盘强弱结构。</p>
+            <div class="room-meta">
+              <small>题材：指数</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="128">❤ <span>128</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-tag="板块" data-name="热点板块追踪">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=70" alt="热点板块追踪直播画面，展示板块轮动的热力图表" loading="lazy">
+            <span class="room-badge">直播中</span>
+          </div>
+          <div class="room-body">
+            <h3>热点板块追踪</h3>
+            <p>实时跟踪板块资金流向，讲解轮动节奏与持续性判断的关键观察点。</p>
+            <div class="room-meta">
+              <small>题材：板块</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="96">❤ <span>96</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-tag="商品" data-name="大宗商品夜盘观察">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1554260570-9140fd3b7614?auto=format&fit=crop&w=800&q=70" alt="大宗商品夜盘观察直播间，展示商品行情走势屏" loading="lazy">
+            <span class="room-badge">直播中</span>
+          </div>
+          <div class="room-body">
+            <h3>大宗商品夜盘观察</h3>
+            <p>夜间时段陪伴式讲解，关注外盘联动与关键价位附近的反应。</p>
+            <div class="room-meta">
+              <small>题材：商品</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="74">❤ <span>74</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-tag="入门" data-name="新手看盘第一课">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=800&q=70" alt="新手看盘第一课直播间，讲师演示如何在线观看行情" loading="lazy">
+            <span class="room-badge">预约</span>
+          </div>
+          <div class="room-body">
+            <h3>新手看盘第一课</h3>
+            <p>从零讲清分时图与K线的基本含义，帮助刚接触行情的观众建立阅读顺序。</p>
+            <div class="room-meta">
+              <small>题材：入门</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="152">❤ <span>152</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-tag="指数" data-name="尾盘资金动向">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="尾盘资金动向直播间，展示收盘前的资金流向数据" loading="lazy">
+            <span class="room-badge">预约</span>
+          </div>
+          <div class="room-body">
+            <h3>尾盘资金动向</h3>
+            <p>收盘前二十分钟关注异动品种与量能变化，为次日观察留出准备。</p>
+            <div class="room-meta">
+              <small>题材：指数</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="63">❤ <span>63</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-tag="板块" data-name="成长赛道周度观察">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=70" alt="成长赛道周度观察直播间，展示周线级别的行情走势图" loading="lazy">
+            <span class="room-badge">回看</span>
+          </div>
+          <div class="room-body">
+            <h3>成长赛道周度观察</h3>
+            <p>以周为单位回顾赛道表现，比较不同方向的强弱变化与成交量特征。</p>
+            <div class="room-meta">
+              <small>题材：板块</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="88">❤ <span>88</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">行情解读</span>
+        <h2>观看行情之外，这些解读值得一并了解</h2>
+        <p>在线观看行情解决的是“看到”，行情解读解决的是“看懂”。以下内容与直播场次对应，可在观看后进一步查阅。</p>
+      </div>
+      <div class="timeline">
+        <article class="news-item">
+          <time datetime="2026-12-03">2026年12月3日</time>
+          <h3>开盘半小时的观察顺序：先看什么再看什么</h3>
+          <p>开盘阶段信息密度最高，建议先看指数与整体涨跌结构，再看成交量是否配合，最后才落到具体板块。把顺序固定下来，能显著减少在线观看时的注意力分散问题，也让直播讲解更容易被跟上。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-02">2026年12月2日</time>
+          <h3>分时图里的量价关系，直播中常被忽略的细节</h3>
+          <p>分时图上的每一次快速拉升，背后都有成交量与之对应。量能先于价格放大的位置，往往是直播中讲师反复驻留的区域。观看时不妨暂停画面，对照同一时刻的数据面板，观察两者是否同步。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-01">2026年12月1日</time>
+          <h3>多周期切换的意义：日线与周线并不冲突</h3>
+          <p>短周期反映节奏，长周期反映位置。很多观众在直播间切换周期时容易迷失方向，建议固定使用“日线看结构、分时看节奏”的组合，避免在多个时间尺度之间频繁跳转。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-30">2026年11月30日</time>
+          <h3>把直播观看变成可复盘的记录</h3>
+          <p>每次观看结束，用三句话写下当天观察到的变化：结构如何、量能如何、哪些方向值得继续跟踪。坚持一段时间后回看，这些记录会比记忆更可靠，也能帮助你判断哪些讲解方式更适合自己。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>免费观看也需要边界感：合理规划时段</h3>
+          <p>免费行情网站的内容量大，长期无节制观看反而容易造成信息过载。建议把观看集中在开盘前后与收盘前两个时段，其余时间用于整理记录，让在线观看服务于自己的观察体系。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于免费行情网站在线观看的答疑</h2>
+        <p>下面整理了用户最常提出的几个疑问，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">在线观看行情直播需要付费吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">基础观看功能免费开放，包括常规直播间、在线看盘工具与每日复盘文章。部分进阶功能按需单独说明，页面上会清晰标注，不会在观看过程中出现强制付费弹窗。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">手机浏览器能正常观看吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。页面采用响应式布局，手机端会自动调整直播画面比例与数据面板排布，竖屏状态下数据与讲解区上下排列，横屏时恢复左右对照，网络不佳时会自动降低画质。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">错过了直播还能回看吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">常规直播间在结束后会保留回看入口，并提供按时间轴组织的章节节点，可直接跳转到感兴趣的部分。回看同样支持评论与收藏，方便日后整理。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">页面里的行情数据是否实时？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">直播画面中的数据按固定频率刷新，与讲解节奏同步。示例区块中的数值用于展示界面呈现方式，实际数据以正式行情源为准，页面会注明数据来源与更新时间。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">直播间里的观点可以作为参考依据吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">直播内容属于信息交流与观察分享，不构成任何投资建议。建议把它们当作理解市场的一种角度，结合自身情况独立判断，并注意控制风险。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <h2>现在就开始免费在线观看行情</h2>
+        <p>注册后即可同步自选列表、设置开播提醒，并在任意设备上继续上次观看的直播间。每个交易日开盘前，我们会推送当日直播排期。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#rank">进入直播间</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>免费行情网站</h4>
+        <p>专注提供免费行情网站在线观看服务，覆盖实时行情直播、在线看盘工具与行情解读内容，帮助用户以更低成本建立日常观察习惯。</p>
+        <p>内容仅供学习与信息交流，不构成投资建议，市场有风险，决策需谨慎。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#hot">行情直播内容</a></li>
+          <li><a href="#tools">在线看盘工具</a></li>
+          <li><a href="#rank">热门直播间</a></li>
+          <li><a href="#news">行情解读</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>观看指南</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#rank">题材筛选说明</a></li>
+          <li><a href="#join">开播提醒设置</a></li>
+          <li><a href="#tools">多设备观看</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li><a href="#join">直播排期咨询</a></li>
+          <li><a href="#faq">内容纠错反馈</a></li>
+          <li><a href="#join">合作与投稿</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 免费行情网站 · 在线观看行情内容平台</span>
+      <span>更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"免费行情网站",
+      "alternateName":"免费行情网站在线观看",
+      "url":"https://example.com/",
+      "description":"免费行情网站在线观看，提供实时行情直播、在线看盘工具与行情解读内容。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"免费行情网站",
+      "url":"https://example.com/",
+      "description":"面向普通用户的免费行情在线观看平台，提供实时行情直播与在线看盘工具。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.classList.contains('nav-link')){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // filter
+  var tagBar=document.getElementById('tagBar');
+  var searchInput=document.getElementById('searchInput');
+  var searchHint=document.getElementById('searchHint');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#roomGrid .room-card'));
+  var currentTag='全部';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var name=card.getAttribute('data-name').toLowerCase();
+      var passTag=(currentTag==='全部'||tag===currentTag);
+      var passKw=(kw===''||name.indexOf(kw)>-1||tag.toLowerCase().indexOf(kw)>-1);
+      var show=passTag&&passKw;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    if(visible===0){
+      searchHint.textContent='没有找到匹配的直播间，换个关键词试试，例如“指数”或“入门”。';
+    }else{
+      searchHint.textContent='当前展示 '+visible+' 个直播间'+(kw?'，关键词：'+searchInput.value.trim():'')+'。';
+    }
+  }
+
+  tagBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.tag');
+    if(!btn) return;
+    Array.prototype.forEach.call(tagBar.querySelectorAll('.tag'),function(t){
+      t.classList.remove('active');
+    });
+    btn.classList.add('active');
+    currentTag=btn.getAttribute('data-tag');
+    applyFilter();
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // like & save
+  document.getElementById('roomGrid').addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.like-btn');
+    if(likeBtn){
+      var span=likeBtn.querySelector('span');
+      var n=parseInt(likeBtn.getAttribute('data-count'),10);
+      if(likeBtn.classList.toggle('liked')){
+        n=n+1;
+        likeBtn.setAttribute('data-count',n);
+        span.textContent=n;
+        showToast('已点赞，感谢你的支持');
+      }else{
+        n=n-1;
+        likeBtn.setAttribute('data-count',n);
+        span.textContent=n;
+        showToast('已取消点赞');
+      }
+      return;
+    }
+    var saveBtn=e.target.closest('.save-btn');
+    if(saveBtn){
+      if(saveBtn.classList.toggle('saved')){
+        saveBtn.textContent='★ 已收藏';
+        showToast('已加入收藏，可在自选列表中查看');
+      }else{
+        saveBtn.textContent='☆ 收藏';
+        showToast('已取消收藏');
+      }
+      return;
+    }
+    var room=e.target.closest('.room-card');
+    if(room){
+      var name=room.querySelector('h3');
+      showToast('正在进入直播间：'+(name?name.textContent:'行情直播'));
+    }
+  });
+
+  // faq
+  document.getElementById('faqList').addEventListener('click',function(e){
+    var q=e.target.closest('.faq-q');
+    if(!q) return;
+    var item=q.parentElement;
+    var isOpen=item.classList.contains('open');
+    Array.prototype.forEach.call(document.querySelectorAll('.faq-item'),function(el){
+      el.classList.remove('open');
+      el.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+
+  // copy link
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给朋友一起观看');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // active nav highlight
+  var sections=Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+140;
+    var currentId='';
+    sections.forEach(function(s){
+      if(s.offsetTop<=pos) currentId=s.id;
+    });
+    links.forEach(function(l){
+      l.classList.toggle('active',l.getAttribute('href')==='#'+currentId);
+    });
+  });
+})();
+</script>
+</body>
+</html>
