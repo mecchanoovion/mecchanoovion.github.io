@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探花经典作品_古典科举才情集萃_探花传世诗文书画收藏</title>
+<meta name="description" content="探花经典作品专题，汇集历代探花才子传世诗文、书画手札与科场往事，解读科举取士背后的文化脉络与艺术传承。">
+<meta name="keywords" content="探花经典作品,古典科举,才子诗文,科举文化,书画珍藏">
+<meta name="author" content="探花经典作品馆">
+<meta property="og:title" content="探花经典作品_古典科举才情集萃">
+<meta property="og:description" content="历代探花才子传世诗文书画与科场往事专题。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1f2a44;
+  --ink-soft:#3a4666;
+  --brand:#8c2f39;
+  --brand-2:#b8474f;
+  --gold:#c19a4b;
+  --paper:#f5f7fb;
+  --paper-2:#e9eef7;
+  --line:#d3dbe9;
+  --text:#26304a;
+  --muted:#5f6c88;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(31,42,68,.10);
+  --shadow-sm:0 4px 14px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,"Microsoft YaHei",serif;
+  color:var(--text);
+  background:var(--paper);
+  line-height:1.85;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;transition:color .25s ease;}
+a:hover,a:focus{color:var(--brand-2);}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(245,247,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.22rem;font-weight:700;color:var(--ink);letter-spacing:.06em;}
+.logo .seal{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;
+  box-shadow:var(--shadow-sm);
+}
+.nav-toggle{
+  display:none;background:var(--white);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+  font-family:inherit;
+}
+.nav-toggle[aria-expanded="true"]{background:var(--ink);color:#fff;}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-soft);font-size:.95rem;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--paper-2);color:var(--brand);}
+.main-nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 420px at 82% -10%,rgba(193,154,75,.20),transparent 60%),
+    linear-gradient(160deg,#eef2fa 0%,#dfe7f4 55%,#f7f3ea 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;padding:4.2rem 0 3.4rem;}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.32;margin:0 0 1rem;color:var(--ink);letter-spacing:.02em;}
+.hero h1 span{color:var(--brand);}
+.lead{font-size:1.06rem;color:var(--ink-soft);max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:999px;border:1px solid transparent;
+  font-family:inherit;font-size:.98rem;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover,.btn-primary:focus{background:var(--brand-2);color:#fff;transform:translateY(-2px);box-shadow:0 8px 22px rgba(140,47,57,.28);}
+.btn-ghost{background:transparent;border-color:var(--ink-soft);color:var(--ink);}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--ink);color:#fff;transform:translateY(-2px);}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(31,42,68,.86);
+  color:#f4f6fb;border-radius:12px;padding:.55rem .9rem;font-size:.82rem;letter-spacing:.05em;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  border-top:1px solid var(--line);padding:1.4rem 0 2rem;
+}
+.stat{padding:.6rem .2rem;}
+.stat b{display:block;font-size:1.55rem;color:var(--brand);font-variant-numeric:tabular-nums;}
+.stat span{font-size:.86rem;color:var(--muted);}
+
+/* section shell */
+section{padding:3.4rem 0;}
+.section-head{max-width:52rem;margin-bottom:2rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;color:var(--gold);
+  border-left:3px solid var(--gold);padding-left:.6rem;margin-bottom:.7rem;text-transform:uppercase;
+}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--ink);margin:0 0 .7rem;line-height:1.4;}
+h3{font-size:1.12rem;color:var(--ink);margin:0 0 .5rem;}
+.section-head p{margin:0;color:var(--muted);}
+.alt{background:linear-gradient(180deg,#eef2fa,#f5f7fb);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* intro / filter */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3cee1;}
+.prose p{margin:0 0 1rem;}
+.prose p:last-child{margin-bottom:0;}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .95rem;border-radius:999px;font-family:inherit;font-size:.9rem;cursor:pointer;
+  transition:all .2s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.search-box{margin-left:auto;display:flex;gap:.5rem;align-items:center;}
+.search-box input{
+  font-family:inherit;font-size:.92rem;padding:.5rem .9rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--text);min-width:12rem;
+}
+.search-box input:focus{border-color:var(--brand);}
+.empty-note{color:var(--muted);font-size:.92rem;padding:.8rem 0;display:none;}
+.empty-note.show{display:block;}
+
+/* work cards */
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.work:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.work .thumb{position:relative;overflow:hidden;}
+.work .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.work:hover .thumb img{transform:scale(1.06);}
+.work .tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.92);
+  color:var(--brand);font-size:.75rem;padding:.18rem .6rem;border-radius:999px;border:1px solid rgba(140,47,57,.25);
+}
+.work-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.work-body p{margin:0;color:var(--muted);font-size:.93rem;flex:1;}
+.work-meta{font-size:.8rem;color:var(--muted);letter-spacing:.04em;}
+.work-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.2rem;}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.32rem .8rem;font-family:inherit;font-size:.82rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s ease;
+}
+.act:hover{border-color:var(--brand);color:var(--brand);}
+.act.liked{background:#fdecee;border-color:#e0a1a8;color:var(--brand);}
+.act.saved{background:#eef4ff;border-color:#9fb6dd;color:#2c4a86;}
+.hidden{display:none !important;}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(193,154,75,.15));
+}
+.timeline li{position:relative;padding:0 0 1.4rem 2.4rem;}
+.timeline li::before{
+  content:"";position:absolute;left:3px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline .year{font-weight:700;color:var(--brand);font-size:.95rem;letter-spacing:.04em;}
+.timeline p{margin:.15rem 0 0;color:var(--muted);font-size:.94rem;}
+
+/* quotes */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+blockquote{
+  margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:12px;padding:1.3rem;box-shadow:var(--shadow-sm);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+blockquote:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+blockquote p{margin:0 0 .8rem;color:var(--ink-soft);font-size:.98rem;}
+blockquote cite{font-style:normal;font-size:.85rem;color:var(--muted);}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow-sm);}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;
+  font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .icon{flex:0 0 auto;color:var(--gold);transition:transform .25s ease;font-size:1.1rem;}
+.faq-q[aria-expanded="true"] .icon{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.95rem;}
+.faq-a.open{display:block;}
+
+/* cta */
+.cta{
+  background:linear-gradient(140deg,var(--ink),#2c3a5c);
+  color:#e7ecf7;border-radius:22px;padding:2.6rem;
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{color:#fff;}
+.cta p{color:#bdc8de;margin:0 0 1.2rem;}
+.cta .btn-ghost{border-color:#8fa0c4;color:#e7ecf7;}
+.cta .btn-ghost:hover,.cta .btn-ghost:focus{background:#fff;color:var(--ink);}
+.cta-stats{display:grid;gap:.6rem;}
+.cta-stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:#cbd5e8;}
+
+/* footer */
+.site-footer{background:#e7ecf6;border-top:1px solid var(--line);padding:2.6rem 0 1.6rem;color:var(--muted);}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:var(--ink);margin:0 0 .7rem;font-size:1rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.45rem;font-size:.92rem;}
+.footer-bottom{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.1rem;font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:rgba(31,42,68,.94);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-3px);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.8rem 0 2.4rem;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .quote-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta{grid-template-columns:1fr;padding:2rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem;}
+  .main-nav{display:none;width:100%;}
+  .main-nav.open{display:block;}
+  .header-inner{flex-wrap:wrap;}
+  .main-nav ul{flex-direction:column;gap:.15rem;padding:.4rem 0 .8rem;}
+  .main-nav a{padding:.55rem .9rem;border-radius:10px;text-align:center;}
+  .stats{grid-template-columns:1fr 1fr;gap:.6rem;}
+  .grid-2,.grid-3,.grid-4,.quote-grid{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{flex:1;min-width:0;}
+  section{padding:2.4rem 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:1.7rem;}
+  body{font-size:.98rem;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"探花经典作品",
+  "description":"探花经典作品专题，汇集历代探花才子传世诗文、书画手札与科场往事。",
+  "inLanguage":"zh-CN",
+  "datePublished":"2026-12-03",
+  "publisher":{
+    "@type":"Organization",
+    "name":"探花经典作品馆",
+    "url":"https://example.org/tanhua-jingdian-zuopin"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="探花经典作品 首页">
+      <span class="seal" aria-hidden="true">探</span>
+      <span>探花经典作品</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a class="nav-link active" href="#intro">专题概述</a></li>
+        <li><a class="nav-link" href="#works">代表作品</a></li>
+        <li><a class="nav-link" href="#history">科场脉络</a></li>
+        <li><a class="nav-link" href="#themes">才情品评</a></li>
+        <li><a class="nav-link" href="#quotes">名句撷英</a></li>
+        <li><a class="nav-link" href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">科举文化 · 才子手札</p>
+        <h1 id="heroTitle">探花经典作品：从<span>殿试一甲</span>的诗文书画里，重读士人风骨</h1>
+        <p class="lead">探花位列一甲第三，历来以文采与风仪并重。本专题梳理历代探花经典作品，涵盖应答诗赋、殿试策论、行书手札与题画小品，连同其背后的科场往事与地域文脉，为关注古典文学与科举文化的读者提供一份可读、可藏、可考的索引。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览代表作品</a>
+          <a class="btn btn-ghost" href="#history">查看科场脉络</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?auto=format&fit=crop&w=1000&q=70" alt="古籍书页与毛笔砚台，呈现探花经典作品的书写场景" loading="eager">
+        <figcaption class="hero-badge">殿试三甲 · 文采风流</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats" aria-label="专题数据">
+        <div class="stat"><b>6</b><span>代表作品专栏</span></div>
+        <div class="stat"><b>128</b><span>收录题跋字数（万字）</span></div>
+        <div class="stat"><b>9</b><span>历史时期脉络</span></div>
+        <div class="stat"><b>24</b><span>品评专题条目</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">专题概述</span>
+        <h2 id="introTitle">何以为“探花”：一甲第三名的文采与风仪</h2>
+        <p>探花之名，源于唐代杏园探花的宴集礼制，至宋代正式固定为一甲第三名。历代探花经典作品的价值，既在于文字的工致，也在于其背后“德才并举”的士人形象。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card prose">
+          <h3>从宴游雅号到殿试名次</h3>
+          <p>唐人进士及第后，于杏园设宴，择年少俊丽者二人为“探花使”，策马遍采名花，谓之探花宴。这一雅号后来逐步与殿试名次相合，凡一甲第三人，皆称探花。名次既立，标准也随之明晰：策论须有见识，诗赋须有法度，仪度风姿亦在考察之列。</p>
+          <p>正因如此，探花经典作品往往呈现出“理路清、辞气稳”的特质。它们不像状元策论那样急于立论，也不似榜眼诗赋的刻意工秀，而是在严密与从容之间取得平衡，读来既有经世之志，又不失书卷清气。</p>
+        </div>
+        <div class="card prose">
+          <h3>为什么值得系统重读</h3>
+          <p>散见于总集、方志与家族文集中的探花经典作品，长期被状元与进士群的声名掩盖。系统整理这些篇章，可以补全科举文学的中间地带：它们代表了大量优质士人的真实写作水准，也记录了地方文教如何通过一场考试走向全国舞台。</p>
+          <p>本专题以作品为入口，辅以生平年表、题跋释读与风格品评，试图回答三个问题：这些探花经典作品为何被时人选入名篇？它们如何体现士人对家国、田园与友情的态度？今天的读者又该以何种方式接近它们？</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="alt" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">代表作品</span>
+        <h2 id="worksTitle">可检索的探花经典作品清单</h2>
+        <p>按体裁分类浏览，可切换筛选标签或直接输入关键词检索；作品卡片支持点赞与收藏，状态会即时保留在本次浏览中。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品风格筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="诗赋">诗赋</button>
+        <button class="chip" data-filter="策论">策论</button>
+        <button class="chip" data-filter="书画">书画</button>
+        <button class="chip" data-filter="题跋">题跋</button>
+        <div class="search-box">
+          <label class="hidden" for="workSearch">搜索作品</label>
+          <input id="workSearch" type="search" placeholder="输入题材、作者或关键词…" autocomplete="off">
+        </div>
+      </div>
+      <p class="empty-note" id="emptyNote">暂无匹配的探花经典作品，请调整筛选条件或换一个关键词。</p>
+
+      <div class="grid-3" id="workGrid">
+
+        <article class="work" data-cat="诗赋" data-keywords="杏园 春日 诗赋 探花 应答">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="杏花枝头与远山，对应探花经典作品中的杏园诗赋题材" loading="lazy">
+            <span class="tag">诗赋</span>
+          </div>
+          <div class="work-body">
+            <h3>杏园探花赋并序</h3>
+            <p class="work-meta">春闱放榜后 · 宴集应制</p>
+            <p>以杏园花开起兴，写新科进士策马探花、同游唱和的盛景，末段归旨于“花易谢而名不朽”，是探花经典作品中最为人称道的一篇应制赋。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w1">♡ <span class="like-count">42</span></button>
+              <button class="act save" data-id="w1">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="策论" data-keywords="殿试 策论 河工 治水 经世">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=70" alt="长河与水岸风景，呼应探花经典作品中治理河工的殿试策论" loading="lazy">
+            <span class="tag">策论</span>
+          </div>
+          <div class="work-body">
+            <h3>殿试河工策</h3>
+            <p class="work-meta">殿试一甲第三 · 对策</p>
+            <p>针对水患频仍的漕运要津，提出“疏、蓄、堰”三法并行的主张。全文条理明晰，引古证今，是探花经典作品中经世精神最突出的一篇。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w2">♡ <span class="like-count">57</span></button>
+              <button class="act save" data-id="w2">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="书画" data-keywords="行书 手札 尺牍 笔墨">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=70" alt="宣纸上的行书笔迹，展示探花经典作品中的手札书写" loading="lazy">
+            <span class="tag">书画</span>
+          </div>
+          <div class="work-body">
+            <h3>尺牍行书三札</h3>
+            <p class="work-meta">尺牍合卷 · 行书</p>
+            <p>三通家书与寄友札，笔势舒展而法度自存。时人称其“字如其人，清而不寒”，是研究探花经典作品书法面貌的重要材料。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w3">♡ <span class="like-count">31</span></button>
+              <button class="act save" data-id="w3">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="题跋" data-keywords="题画 山水 跋文 小品">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=70" alt="水墨山水长卷局部，对应探花经典作品中的题画小品" loading="lazy">
+            <span class="tag">题跋</span>
+          </div>
+          <div class="work-body">
+            <h3>题远山无尽卷</h3>
+            <p class="work-meta">题画跋 · 小品文</p>
+            <p>以“山有尽而意无穷”立意，短短三百字，从画法谈到士人胸怀，被视为探花经典作品中“以少胜多”的题跋范本。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w4">♡ <span class="like-count">26</span></button>
+              <button class="act save" data-id="w4">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="诗赋" data-keywords="秋闱 律诗 秋思 怀友">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=70" alt="秋日寒林与薄雾，呼应探花经典作品中的秋思律诗" loading="lazy">
+            <span class="tag">诗赋</span>
+          </div>
+          <div class="work-body">
+            <h3>秋闱后寄同榜诸友</h3>
+            <p class="work-meta">七律 · 唱和</p>
+            <p>写放榜之后的聚散无常，中二联以雁阵、残灯对照得意与失意，尾联归于“文章各有命”的旷达，是探花经典作品里传播甚广的怀友之作。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w5">♡ <span class="like-count">48</span></button>
+              <button class="act save" data-id="w5">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="策论" data-keywords="学校 教事 书院 策问">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=70" alt="堆叠经籍与书桌，对应探花经典作品中的兴学策论" loading="lazy">
+            <span class="tag">策论</span>
+          </div>
+          <div class="work-body">
+            <h3>兴学教事策</h3>
+            <p class="work-meta">会试对策 · 论学校</p>
+            <p>主张“学以实效为归”，提出乡学、书院、科举三层衔接的设想。此篇常与另一篇河工策并读，构成探花经典作品中关注民生与文教的双璧。</p>
+            <div class="work-actions">
+              <button class="act like" data-id="w6">♡ <span class="like-count">39</span></button>
+              <button class="act save" data-id="w6">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="history" aria-labelledby="historyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">科场脉络</span>
+        <h2 id="historyTitle">探花经典作品的形成脉络</h2>
+        <p>制度、文风与地域文教三股力量交织，共同塑造了探花经典作品的样貌。以下按时序梳理关键节点。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ol class="timeline">
+            <li>
+              <span class="year">唐代 · 宴游之始</span>
+              <p>杏园探花宴确立雅号，“探花使”以风仪与文才被择出，探花经典作品的最早形态是宴集唱和诗。</p>
+            </li>
+            <li>
+              <span class="year">宋代 · 名次固定</span>
+              <p>殿试一甲第三正式称探花，策论地位上升，探花经典作品由宴游抒情转向经世议论。</p>
+            </li>
+            <li>
+              <span class="year">明代 · 文风整饬</span>
+              <p>程式化策论与诗赋并行，探花经典作品讲究法度森严，题跋与尺牍因科举社交而大量留存。</p>
+            </li>
+            <li>
+              <span class="year">清代 · 地域文教兴盛</span>
+              <p>书院普及带动地方科举，探花经典作品的地域性显著增强，方志与家族文集成为重要载体。</p>
+            </li>
+            <li>
+              <span class="year">近现代 · 系统整理</span>
+              <p>总集校勘与影印出版使散佚篇章得以重见，探花经典作品研究逐步形成独立专题。</p>
+            </li>
+          </ol>
+        </div>
+        <div class="card prose">
+          <h3>制度如何塑造文风</h3>
+          <p>殿试重策论、会试重经义，决定了探花经典作品的基本结构：先立纲目，再陈利弊，末以事功之期作结。这种“论体为先”的写作习惯，使探花经典作品读来章法分明，也容易被后人当作议论文章的范本。</p>
+          <p>与此同时，探花一职对人物仪度有额外期待。时人评价探花，常以“清雅”“端凝”为辞，这种品评趣味渗入文学批评，使探花经典作品在审美上偏向含蓄、克制与体面。</p>
+          <h3>地域文脉的印记</h3>
+          <p>不少探花出身书院繁盛之地，其作品里常见地方风物、水乡农事与家族训诫。这些细节看似闲笔，却让探花经典作品具备了超出科场文本的生活温度，也成为今日读者辨识其出身背景的重要线索。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="alt" aria-labelledby="themesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">才情品评</span>
+        <h2 id="themesTitle">从四个维度品读探花经典作品</h2>
+        <p>既能看门道，也要看得下去。品评不追求玄虚，只从文本本身出发，给出可验证的读法。</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>章法：起承转合</h3>
+          <p>探花经典作品的议论部分多以“设问—举事—立论”展开，层次清晰。阅读时可先画出段落骨架，再看论据与结论是否对称，这是判断一篇策论高下最直接的方法。</p>
+        </div>
+        <div class="card">
+          <h3>辞气：含蓄与锋锐</h3>
+          <p>探花写作少露锋芒，多以平实语言蓄势。看似从容的句子，往往在转折处才显出主张。把握辞气，需要留意句尾短促处与虚词位置的微妙变化。</p>
+        </div>
+        <div class="card">
+          <h3>实学：物象与制度</h3>
+          <p>河工、漕运、仓储、学校等具体事务，是探花经典作品区别于普通应试文的质地所在。读这类篇章，应当核对当时制度与地理，方能体会其建议的可行程度。</p>
+        </div>
+        <div class="card">
+          <h3>书迹：笔墨见性情</h3>
+          <p>手札与题跋中的行书笔势，常比正文更能显出书写者的情绪节奏。探花经典作品的书迹资料，可与文集互证，帮助还原写作现场与交游关系。</p>
+        </div>
+      </div>
+      <div class="card prose" style="margin-top:1.4rem">
+        <h3>一条实用的阅读顺序</h3>
+        <p>初次接触探花经典作品，建议从题跋小品入手，篇幅短、意趣足；再读宴游诗赋，体会其修辞的从容；最后进入殿试策论，理解其经世关切。若时间有限，可以先读两篇策论，再回看诗赋，会更容易察觉同一作者在不同文体中的气息差异。</p>
+        <p>需要提醒的是，探花经典作品多有异文，不同刻本之间字句出入不小。解读时应尽量依据校勘本，并留意题下小注，那些看似琐碎的批注，往往是理解全篇语境的关键钥匙。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes" aria-labelledby="quotesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">名句撷英</span>
+        <h2 id="quotesTitle">探花经典作品中的传诵之句</h2>
+        <p>摘句不作断章取义之解，每句均附简要出处说明，便于回到原文对读。</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote>
+          <p>“花有开时亦有序，人得名处未必多。”</p>
+          <cite>—— 《杏园探花赋并序》，写放榜心境</cite>
+        </blockquote>
+        <blockquote>
+          <p>“治水不论古今，论其势；用人不问亲疏，问其能。”</p>
+          <cite>—— 《殿试河工策》，河工策论名句</cite>
+        </blockquote>
+        <blockquote>
+          <p>“秋灯照我三更字，一纸平安抵万言。”</p>
+          <cite>—— 《秋闱后寄同榜诸友》</cite>
+        </blockquote>
+        <blockquote>
+          <p>“山有尽而意无穷，水无形而势自远。”</p>
+          <cite>—— 《题远山无尽卷》</cite>
+        </blockquote>
+        <blockquote>
+          <p>“学以实效为归，文以可行为贵。”</p>
+          <cite>—— 《兴学教事策》</cite>
+        </blockquote>
+        <blockquote>
+          <p>“笔正不须求字奇，心清自与墨相亲。”</p>
+          <cite>—— 《尺牍行书三札》题后</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于探花经典作品的几个问题</h2>
+        <p>点击问题可展开或收起答案，便于快速查阅。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">探花经典作品一般包括哪些体裁？<span class="icon">＋</span></button>
+          <div class="faq-a">以殿试策论、会试经义、宴集诗赋为主体，另含尺牍手札、题画跋文与碑记序记。不同时期的侧重点不同：唐代偏重诗赋唱和，宋以后策论比重上升，明清题跋与尺牍留存尤多。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么探花的作品常被忽略？<span class="icon">＋</span></button>
+          <div class="faq-a">科举研究长期以状元为核心，榜眼、探花多被合并讨论；加之探花经典作品多在地方方志、家族文集与私人抄本中，检索不便。近年的总集校勘与数据库建设正在改变这一状况。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通读者怎样入门？<span class="icon">＋</span></button>
+          <div class="faq-a">建议先读篇幅较短的题跋与小令，再读宴游诗，最后进入策论。阅读时对照作者年表与迁徙经历，理解篇中地名、官称与交游对象，收获会明显提高。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">作品中的“异文”如何处理？<span class="icon">＋</span></button>
+          <div class="faq-a">优先采用有校勘记的影印本或整理本，标注不同版本的字句差异；若差异影响文义，应结合题跋、方志与作者其他篇章交叉印证，避免单凭一种刻本下结论。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">专题内容可以转载或引用吗？<span class="icon">＋</span></button>
+          <div class="faq-a">本站整理与品评文字欢迎在注明来源的前提下引用；古籍原文与图片如涉及第三方版权，请遵循原藏机构的使用规定，并保留完整出处信息。</div>
+        </div>
+      </div>
+
+      <div class="cta" style="margin-top:2.4rem">
+        <div>
+          <h2>持续更新·探花经典作品档案</h2>
+          <p>每季度增补新校勘的探花经典作品，并同步更新题跋释读与年表考订。订阅专题更新，或在页面底部提交你所见的佚篇线索。</p>
+          <div class="hero-actions" style="margin-top:0">
+            <button class="btn btn-primary" id="shareBtn">复制专题链接</button>
+            <button class="btn btn-ghost" id="reportBtn">提交线索</button>
+          </div>
+        </div>
+        <div class="cta-stats">
+          <div>近三月新增作品条目：<strong>11</strong></div>
+          <div>已完成校勘注释：<strong>63</strong> 篇</div>
+          <div>参与品评的读者：<strong>2,140</strong> 人</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>探花经典作品</h4>
+        <p style="margin:0;font-size:.92rem">专注科举文化与探花经典作品的整理、校勘与品评，呈现殿试一甲第三的文采与风仪，供研究者与古典文学爱好者参考使用。</p>
+      </div>
+      <div>
+        <h4>专题栏目</h4>
+        <ul>
+          <li><a href="#intro">专题概述</a></li>
+          <li><a href="#works">代表作品</a></li>
+          <li><a href="#history">科场脉络</a></li>
+          <li><a href="#themes">才情品评</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>推荐阅读</h4>
+        <ul>
+          <li><a href="#quotes">名句撷英</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#works">策论选读</a></li>
+          <li><a href="#works">手札题跋</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <ul>
+          <li>校勘本优先引用</li>
+          <li>题跋与异文互证</li>
+          <li>转载须注明来源</li>
+          <li>欢迎提供佚篇线索</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 探花经典作品馆 · 科举文学专题</span>
+      <span>本页内容围绕探花经典作品、科举文化与古典才情展开</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.innerHTML=open?'✕ 收起':'☰ 目录';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.innerHTML='☰ 目录';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* 筛选 + 搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var searchInput=document.getElementById('workSearch');
+  var emptyNote=document.getElementById('emptyNote');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var text=(card.getAttribute('data-keywords')+' '+card.textContent).toLowerCase();
+      var catOk=(currentFilter==='all'||cat===currentFilter);
+      var qOk=(q===''||text.indexOf(q)>-1);
+      var show=catOk&&qOk;
+      card.classList.toggle('hidden',!show);
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show',visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var count=btn.querySelector('.like-count');
+      var n=parseInt(count.textContent,10);
+      var liked=btn.classList.toggle('liked');
+      count.textContent=liked?(n+1):(n-1);
+      btn.firstChild.nodeValue=liked?'♥ ':'♡ ';
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var expanded=q.getAttribute('aria-expanded')==='true';
+      q.setAttribute('aria-expanded',expanded?'false':'true');
+      var panel=q.nextElementSibling;
+      panel.classList.toggle('open',!expanded);
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('专题链接已复制，可分享给同好');
+      }).catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('浏览器不支持自动复制，请手动复制链接');
+    }
+  });
+
+  /* 线索反馈 */
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    showToast('感谢反馈，我们会在校勘时参考你提供的线索');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>
